@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHC Diamonds Appointment Booking</title>
+    <!-- Use Tailwind CSS via CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .date-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .time-btn.active {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+        }
+        .modal-overlay.modal-open {
+            opacity: 1;
+        }
+        .modal {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out;
+        }
+        .modal-open .modal {
+            transform: scale(1);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="max-w-4xl w-full mx-auto bg-white rounded-3xl shadow-xl overflow-hidden p-8 md:p-12">
+        <!-- Header Section -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight mb-4">
+                Book Your Exclusive Appointment
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Join us at one of our upcoming exhibitions to explore our exquisite collections.
+            </p>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+
+            <!-- Bangkok Gems & Jewelry Fair Section -->
+            <div class="bg-blue-50 rounded-2xl p-6 md:p-8 border-2 border-blue-200">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mb-3">
+                    Bangkok Gems & Jewelry Fair
+                </h2>
+                <p class="text-blue-800 text-base mb-4">
+                    <span class="font-semibold">Dates:</span> 09-13 September 2025
+                </p>
+                <p class="text-blue-800 text-base mb-6">
+                    <span class="font-semibold">Time:</span>
+                    <br>09-12 Sept: 10:00 - 18:00
+                    <br>13 Sept: 10:00 - 17:00
+                </p>
+                
+                <!-- Date Selector for Bangkok -->
+                <p class="text-blue-900 font-semibold mb-3">Select a Date</p>
+                <div id="bangkok-date-container" class="grid grid-cols-3 md:grid-cols-5 gap-3 mb-6">
+                    <!-- Date buttons will be dynamically added here -->
+                </div>
+
+                <!-- Time Selector for Bangkok -->
+                <p class="text-blue-900 font-semibold mb-3">Select a Time</p>
+                <div id="bangkok-time-container" class="grid grid-cols-2 gap-3 mb-6">
+                    <!-- Time buttons will be dynamically added here -->
+                </div>
+
+                <!-- User Information Fields -->
+                <div class="space-y-4">
+                    <div>
+                        <label for="bangkok-name" class="block text-blue-900 font-medium mb-2">Your Name</label>
+                        <input type="text" id="bangkok-name" placeholder="Enter your name" class="w-full p-3 border border-blue-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="bangkok-email" class="block text-blue-900 font-medium mb-2">Your Email</label>
+                        <input type="email" id="bangkok-email" placeholder="Enter your email" class="w-full p-3 border border-blue-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="bangkok-phone" class="block text-blue-900 font-medium mb-2">Your Phone</label>
+                        <input type="tel" id="bangkok-phone" placeholder="Enter your phone number" class="w-full p-3 border border-blue-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors">
+                    </div>
+
+                    <!-- Booking Button for Bangkok -->
+                    <button id="bangkok-booking-btn" class="inline-block w-full text-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Book Your Bangkok Appointment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hong Kong Jewellery & Gem WORLD Section -->
+            <div class="bg-yellow-50 rounded-2xl p-6 md:p-8 border-2 border-yellow-200">
+                <h2 class="text-2xl md:text-3xl font-bold text-yellow-900 mb-3">
+                    Jewellery & Gem WORLD Hong Kong
+                </h2>
+                <p class="text-yellow-800 text-base mb-4">
+                    <span class="font-semibold">Dates:</span> 15-19 September 2025
+                </p>
+                <p class="text-yellow-800 text-base mb-6">
+                    <span class="font-semibold">Time:</span>
+                    <br>15-18 Sept: 10:00 - 18:00
+                    <br>19 Sept: 10:00 - 17:00
+                </p>
+                
+                <!-- Date Selector for Hong Kong -->
+                <p class="text-yellow-900 font-semibold mb-3">Select a Date</p>
+                <div id="hk-date-container" class="grid grid-cols-3 md:grid-cols-5 gap-3 mb-6">
+                    <!-- Date buttons will be dynamically added here -->
+                </div>
+
+                <!-- Time Selector for Hong Kong -->
+                <p class="text-yellow-900 font-semibold mb-3">Select a Time</p>
+                <div id="hk-time-container" class="grid grid-cols-2 gap-3 mb-6">
+                    <!-- Time buttons will be dynamically added here -->
+                </div>
+
+                <!-- User Information Fields -->
+                <div class="space-y-4">
+                     <div>
+                        <label for="hk-name" class="block text-yellow-900 font-medium mb-2">Your Name</label>
+                        <input type="text" id="hk-name" placeholder="Enter your name" class="w-full p-3 border border-yellow-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="hk-email" class="block text-yellow-900 font-medium mb-2">Your Email</label>
+                        <input type="email" id="hk-email" placeholder="Enter your email" class="w-full p-3 border border-yellow-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-colors">
+                    </div>
+                    <div>
+                        <label for="hk-phone" class="block text-yellow-900 font-medium mb-2">Your Phone</label>
+                        <input type="tel" id="hk-phone" placeholder="Enter your phone number" class="w-full p-3 border border-yellow-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-colors">
+                    </div>
+
+                    <!-- Booking Button for Hong Kong -->
+                    <button id="hk-booking-btn" class="inline-block w-full text-center px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        Book Your Hong Kong Appointment
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="success-modal-overlay" class="modal-overlay">
+        <div id="success-modal" class="modal bg-white rounded-xl shadow-2xl text-center p-8">
+            <span id="close-modal-btn" class="modal-close-btn">&times;</span>
+            <div class="text-green-500 text-6xl mb-4">✓</div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Booking Confirmed!</h3>
+            <p class="text-gray-600">
+                Thank you for booking with us. We have received your appointment details and will be in touch shortly.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Configuration ---
+            const events = {
+                bangkok: {
+                    name: 'Bangkok Gems & Jewelry Fair',
+                    dates: ['09-09-2025', '10-09-2025', '11-09-2025', '12-09-2025', '13-09-2025'],
+                    startHour: 10,
+                    endHourRegular: 18,
+                    endHourLastDay: 17,
+                    lastDayDate: '13-09-2025'
+                },
+                hongkong: {
+                    name: 'Jewellery & Gem WORLD Hong Kong',
+                    dates: ['15-09-2025', '16-09-2025', '17-09-2025', '18-09-2025', '19-09-2025'],
+                    startHour: 10,
+                    endHourRegular: 18,
+                    endHourLastDay: 17,
+                    lastDayDate: '19-09-2025'
+                }
+            };
+            const appointmentEmail = 'bhcthai@bhcdiamonds.com'; // Placeholder email - will be used by the server
+            
+            // A placeholder URL for a server-side endpoint that would handle the email sending.
+            // This is for demonstration purposes as no actual backend exists here.
+            const apiEndpointUrl = 'https://example.com/api/send-booking'; 
+
+            // --- UI Elements ---
+            const bangkokDateContainer = document.getElementById('bangkok-date-container');
+            const bangkokTimeContainer = document.getElementById('bangkok-time-container');
+            const hkDateContainer = document.getElementById('hk-date-container');
+            const hkTimeContainer = document.getElementById('hk-time-container');
+            
+            const successModalOverlay = document.getElementById('success-modal-overlay');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            // --- State Variables ---
+            let selectedBangkokDate = null;
+            let selectedBangkokTime = null;
+            let selectedHkDate = null;
+            let selectedHkTime = null;
+
+            // --- Helper Functions ---
+            const generateTimeRanges = (startHour, endHour) => {
+                const times = [];
+                for (let i = startHour; i < endHour; i++) {
+                    const start = `${String(i).padStart(2, '0')}:00`;
+                    const end = `${String(i + 1).padStart(2, '0')}:00`;
+                    times.push(`${start} to ${end}`);
+                }
+                return times;
+            };
+
+            const getDayOfWeek = (dateString) => {
+                const [day, month, year] = dateString.split('-');
+                const date = new Date(year, month - 1, day);
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                return days[date.getDay()];
+            };
+
+            // This function simulates sending data to a server
+            const sendBookingDetails = (details) => {
+                console.log("Simulating server request with details:", details);
+                
+                // In a real application, you would use 'fetch' to send this data to a backend.
+                // For example:
+                /*
+                fetch(apiEndpointUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(details)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Success:', data);
+                    showSuccessModal();
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    // Handle error, e.g., show an error message to the user
+                });
+                */
+                
+                // For this front-end demo, we'll just show the success modal immediately.
+                showSuccessModal();
+            };
+            
+            const showSuccessModal = () => {
+                successModalOverlay.style.display = 'flex';
+                // Trigger a reflow to allow the transition to work
+                requestAnimationFrame(() => {
+                    successModalOverlay.classList.add('modal-open');
+                });
+            };
+
+            const hideSuccessModal = () => {
+                successModalOverlay.classList.remove('modal-open');
+                setTimeout(() => {
+                    successModalOverlay.style.display = 'none';
+                }, 300); // Match this timeout to the CSS transition duration
+            };
+
+
+            // --- UI Rendering ---
+            const createDateButtons = (container, dates, eventType) => {
+                container.innerHTML = '';
+                dates.forEach(date => {
+                    const dateParts = date.split('-');
+                    const day = dateParts[0];
+                    const dayOfWeek = getDayOfWeek(date);
+                    const button = document.createElement('button');
+                    button.textContent = `${dayOfWeek} ${day}`;
+                    button.className = `date-btn w-full p-2 border-2 rounded-xl text-sm font-medium transition-colors duration-200`;
+                    button.dataset.date = date;
+                    button.addEventListener('click', () => {
+                        // Reset active state for all date buttons
+                        container.querySelectorAll('.date-btn').forEach(btn => btn.classList.remove('active'));
+                        // Set active state for the clicked button
+                        button.classList.add('active');
+                        // Update the selected date state
+                        if (eventType === 'bangkok') {
+                            selectedBangkokDate = date;
+                            renderTimeButtons(bangkokTimeContainer, events.bangkok, selectedBangkokDate);
+                            selectedBangkokTime = null; // Reset time selection
+                        } else {
+                            selectedHkDate = date;
+                            renderTimeButtons(hkTimeContainer, events.hongkong, selectedHkDate);
+                            selectedHkTime = null; // Reset time selection
+                        }
+                    });
+                    container.appendChild(button);
+                });
+            };
+            
+            const renderTimeButtons = (container, eventConfig, selectedDate) => {
+                container.innerHTML = '';
+                if (!selectedDate) return;
+
+                const isLastDay = selectedDate === eventConfig.lastDayDate;
+                const times = generateTimeRanges(
+                    eventConfig.startHour, 
+                    isLastDay ? eventConfig.endHourLastDay : eventConfig.endHourRegular
+                );
+                
+                times.forEach(time => {
+                    const button = document.createElement('button');
+                    button.textContent = time;
+                    button.className = `time-btn w-full p-2 border-2 border-gray-300 rounded-xl transition-colors duration-200`;
+                    button.dataset.time = time;
+                    button.addEventListener('click', () => {
+                        container.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        if (container.id.includes('bangkok')) {
+                            selectedBangkokTime = time;
+                        } else {
+                            selectedHkTime = time;
+                        }
+                    });
+                    container.appendChild(button);
+                });
+            };
+
+            // --- Event Listeners ---
+            closeModalBtn.addEventListener('click', hideSuccessModal);
+            successModalOverlay.addEventListener('click', (e) => {
+                if (e.target === successModalOverlay) {
+                    hideSuccessModal();
+                }
+            });
+
+            document.getElementById('bangkok-booking-btn').addEventListener('click', () => {
+                const name = document.getElementById('bangkok-name').value.trim();
+                const email = document.getElementById('bangkok-email').value.trim();
+                const phone = document.getElementById('bangkok-phone').value.trim();
+
+                if (!selectedBangkokDate || !selectedBangkokTime || !name || !email || !phone) {
+                    console.log('Validation Error: Please select a date and time, and fill in all your details.');
+                    return;
+                }
+
+                sendBookingDetails({
+                    eventName: events.bangkok.name,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    date: selectedBangkokDate,
+                    time: selectedBangkokTime
+                });
+            });
+
+            document.getElementById('hk-booking-btn').addEventListener('click', () => {
+                const name = document.getElementById('hk-name').value.trim();
+                const email = document.getElementById('hk-email').value.trim();
+                const phone = document.getElementById('hk-phone').value.trim();
+
+                if (!selectedHkDate || !selectedHkTime || !name || !email || !phone) {
+                    console.log('Validation Error: Please select a date and time, and fill in all your details.');
+                    return;
+                }
+                
+                sendBookingDetails({
+                    eventName: events.hongkong.name,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    date: selectedHkDate,
+                    time: selectedHkTime
+                });
+            });
+
+            // --- Initial Page Setup ---
+            createDateButtons(bangkokDateContainer, events.bangkok.dates, 'bangkok');
+            createDateButtons(hkDateContainer, events.hongkong.dates, 'hongkong');
+        });
+    </script>
+</body>
+</html>
